@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my_default-deployment
+  labels:
+    app: my_default
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: my_default
+  template:
+    metadata:
+      labels:
+        app: my_default
+    spec:
+      containers:
+      - name: my_default
+        image: nginx:1.21
+        ports:
+        - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: my_default-service
+spec:
+  selector:
+    app: my_default
+  ports:
+  - port: 80
+    targetPort: 80
+  type: LoadBalancer

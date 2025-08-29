@@ -1,0 +1,10 @@
+openapi: 3.0.1
+info:
+  title: tr1
+  x-cortex-tag: qwu7
+  x-cortex-git:
+    github:
+      repository: cremerica/d
+  x-cortex-custom-metadata:
+    cortex-template-version: 0.1
+    cortex-generated-timestamp: 2025-08-29T17:46:32.060851051
